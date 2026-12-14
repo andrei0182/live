@@ -16,33 +16,21 @@ def test_match_games():
     assert T.match_games([]) is None
 
 
-def _hrow(date, w, lo, score, tour="atp-single"):
-    return {"date": date, "tour_type": tour, "winner_name": w, "loser_name": lo, "score": score, "match_id": date + w}
-
-
-def test_tennis_stats_games_when_losing():
-    rows = [_hrow(f"2026-10-{i:02d}", "Other A.", "Visker N.", "7-5 7-6") for i in range(1, 11)]
-    rows.append(_hrow("2026-10-11", "Visker N.", "Other A.", "6-4 6-4"))
-    st = T.tennis_stats(rows)["visker n."]
-    assert st.n == 11 and st.male and st.lose_games == 11.0
-    assert T.tennis_stats(rows)["other a."].lose_games is None  # o singură înfrângere
-
-
 def _m(eid, home, away, oh, oa, start="2026-11-05 12:00:00", status=""):
     return LiveMatch(event_id=eid, home=home, away=away, status=status, odds_home=oh, odds_away=oa, start_time=start)
 
 
 def test_tennis_selections_rules():
-    stats = {"visker n.": T.PlayerStats(20, True, 9.5)}
     offer = [_m(1, "Ana Pop", "Ioana Ene", 1.80, 1.95),          # T1
-             _m(2, "Big Fav", "Niels Visker", 1.01, 12.0),       # T2, T4 (Visker)
+             _m(2, "Big Fav", "Niels Visker", 1.01, 12.0),       # T2
              _m(3, "Big Fav", "Niels Visker", 1.05, 9.0, start="2026-11-05 06:00:00"),  # deja început
              _m(4, "A / B", "C / D", 1.5, 2.5),                  # dublu
              _m(5, "X Y", "Z W", 1.30, 3.4)]                     # p ~0,72: nicio regulă
-    rows = T.tennis_selections(offer, stats, TODAY, NOW)
+    rows = T.tennis_selections(offer, TODAY, NOW)
     got = sorted((r["ref"], r["rule"]) for r in rows)
-    assert got == [("1", "T1"), ("2", "T2"), ("2", "T4")]
-    assert "T5" not in {r["rule"] for r in rows}
+    assert got == [("1", "T1"), ("2", "T2")]
+    assert not {"T3", "T4", "T5"} & {r["rule"] for r in rows}
+    assert "T4" not in T.RULES
 
 
 def _event(home_games, away_games):
@@ -53,12 +41,13 @@ def _event(home_games, away_games):
 
 
 def test_tennis_outcome():
-    stats = {"visker n.": T.PlayerStats(20, True, 9.5)}
-    rows = {r["rule"]: r for r in T.tennis_selections([_m(2, "Big Fav", "Niels Visker", 1.05, 9.0)], stats, TODAY, NOW)}
+    rows = {r["rule"]: r for r in T.tennis_selections([_m(2, "Big Fav", "Niels Visker", 1.05, 9.0)], TODAY, NOW)}
     ev = _event([6, 7], [4, 5])  # favoritul 2-0, outsiderul 9 game-uri
     assert T.tennis_outcome(rows["T2"], ev) == (T.WON, "6-4 7-5")
-    assert T.tennis_outcome(rows["T4"], ev)[0] == T.WON
-    assert T.tennis_outcome(rows["T4"], _event([6, 6], [1, 2]))[0] == T.LOST
+    # rândurile T4 vechi din jurnal (scoasă pe 14.12) se rezolvă în continuare
+    old_t4 = dict(rows["T2"], rule="T4")
+    assert T.tennis_outcome(old_t4, ev)[0] == T.WON
+    assert T.tennis_outcome(old_t4, _event([6, 6], [1, 2]))[0] == T.LOST
     assert T.tennis_outcome(rows["T2"], _event([4, 3], [6, 6]))[0] == T.LOST
     assert T.tennis_outcome(rows["T2"], _event([6, 2], [4, 1]))[0] == T.VOID  # abandon
     assert "T3" not in rows
@@ -132,28 +121,6 @@ def test_log_roundtrip(tmp_path):
     assert T.load_log(path) == rows
 
 
-def _hcp_markets(player):
-    return [{"name": "Handicap game-uri", "odds": [
-        {"price": 1.48, "status": 1, "metadata": {"name": f"{player} (3.5)"}},
-        {"price": 1.35, "status": 1, "metadata": {"name": f"{player} (4.5)"}},
-        {"price": 2.45, "status": 1, "metadata": {"name": f"Other Guy (-3.5)"}},
-        {"price": 1.20, "status": 2, "metadata": {"name": f"{player} (5.5)"}}]}]
-
-
-def test_handicap_odds_and_t4_profit():
-    assert T.handicap_odds(_hcp_markets("Niels Visker"), "Niels Visker") == {3.5: 1.48, 4.5: 1.35}
-    stats = {"visker n.": T.PlayerStats(20, True, 9.5)}
-    rows = [r for r in T.tennis_selections([_m(2, "Big Fav", "Niels Visker", 1.30, 3.6)], stats, TODAY, NOW)
-            if r["rule"] == "T4"]
-    assert T.add_t4_odds(rows, TODAY.isoformat(), markets=lambda eid: _hcp_markets("Niels Visker")) == 1
-    assert rows[0]["odds"] == "3.5:1.48;4.5:1.35"
-    assert "+3.5 @1.48" in T.today_text(rows, TODAY)
-    won = dict(rows[0], result=T.WON, score="6-3 6-4")   # diferență 5: +3.5 ❌, +4.5 ❌
-    close = dict(rows[0], result=T.WON, score="7-5 6-4")  # diferență 4: +4.5 ✅
-    text = T.t4_handicap_text([won, close])
-    assert "+3.5: 0/2, -2.00 u" in text and "+4.5: 1/2, -0.65 u" in text
-
-
 class _Resp:
     def __init__(self, status, text="", headers=None):
         self.status_code, self.text, self.headers = status, text, headers or {}
@@ -189,10 +156,9 @@ def test_football_retry(monkeypatch, tmp_path):
 
 
 def test_window_covers_night_matches():
-    stats = {}
     offer = [_m(10, "Night A", "Night B", 1.80, 1.95, start="2026-11-06 04:00:00"),   # 06:00 RO mâine
              _m(11, "Late A", "Late B", 1.80, 1.95, start="2026-11-06 08:00:00")]    # după 24 h
-    rows = T.tennis_selections(offer, stats, TODAY, NOW)
+    rows = T.tennis_selections(offer, TODAY, NOW)
     assert [r["ref"] for r in rows] == ["10"]
     assert "06:00 (mâine) Night A – Night B" in T.today_text(rows, TODAY)
 
@@ -203,26 +169,3 @@ def test_football_resolved_by_kickoff_day():
     assert T._kickoff_day(row) == dt.date(2026, 11, 5)   # 01:30 RO
     fx = T.Fixture("x", dt.datetime(2026, 11, 4, 23, 30, tzinfo=UTC), "c", "C: L", "A", "B", "finished", 1, 0, 2, 0)
     assert T.resolve_football([row], {"x": fx}) == 1 and row["result"] == T.WON
-
-
-def _tot_markets(player):
-    return [{"name": f"Total game-uri {player}", "odds": [
-        {"price": 1.46, "status": 1, "metadata": {"name": "Peste 6.5", "specifiers": {"total": "6.5"}}},
-        {"price": 2.60, "status": 1, "metadata": {"name": "Sub 6.5", "specifiers": {"total": "6.5"}}},
-        {"price": 1.85, "status": 1, "metadata": {"name": "Peste 7.5", "specifiers": {"total": "7.5"}}},
-        {"price": 1.20, "status": 1, "metadata": {"name": "Peste 11.5", "specifiers": {"total": "11.5"}}}]}]
-
-
-def test_t4_total_games_odds_and_profit():
-    assert T.total_odds(_tot_markets("Niels Visker"), "Niels Visker") == {6.5: 1.46, 7.5: 1.85}
-    stats = {"visker n.": T.PlayerStats(20, True, 9.5)}
-    rows = [r for r in T.tennis_selections([_m(2, "Big Fav", "Niels Visker", 1.30, 3.6)], stats, TODAY, NOW)
-            if r["rule"] == "T4"]
-    both = lambda eid: _tot_markets("Niels Visker") + _hcp_markets("Niels Visker")
-    assert T.add_t4_odds(rows, TODAY.isoformat(), markets=both) == 1
-    assert rows[0]["odds_tot"] == "6.5:1.46;7.5:1.85" and rows[0]["odds"]
-    assert "peste 6.5 @1.46" in T.today_text(rows, TODAY)
-    seven = dict(rows[0], result=T.WON, score="6-4 6-3")   # cel mai slab: 7 game-uri
-    five = dict(rows[0], result=T.WON, score="6-3 6-2")    # 5 game-uri
-    text = T.t4_total_text([seven, five])
-    assert "peste 6.5: 1/2, -0.54 u" in text and "peste 7.5: 0/2, -2.00 u" in text

@@ -80,16 +80,15 @@ terminat după miezul nopții primește rezultatul în postarea de dimineață.
 Biletele se țin în `state["tickets"]`.
 
 **Tendințele de ≥ 90%** (mesaj separat după programul de dimineață, `livemon/trends.py`):
-meciurile din următoarele 24 de ore (inclusiv cele de noapte, marcate „mâine”) pentru 10 reguli găsite pe istoric și verificate pe perioade
-separate (tenis T1, T2, T4 din cotele Superbet și istoricul jucătorilor; fotbal F1, F2, F4, F5
+meciurile din următoarele 24 de ore (inclusiv cele de noapte, marcate „mâine”) pentru 6 reguli găsite pe istoric și verificate pe perioade
+separate (tenis T1, T2 din cotele Superbet; fotbal F1, F2, F4, F5
 din istoricul BetExplorer, fără amicale și cupe), câte 6 pe regulă în mesaj, toate
 urmărite. A doua zi dimineață vin rezultatele zilei de ieri și totalul de la
 început. Selecțiile și rezultatele sunt în `data/trends_log.csv`, iar istoricul de
 fotbal (rezultate cu scor la pauză, ~400 de zile) în `data/football_history.csv`;
-workflow-ul le comite, ca să nu se piardă. La T4 se notează și cota Superbet la
-handicapul celui mai slab (+3.5/+4.5/+5.5 game-uri; „peste 4.5 game-uri” pe jucător
-nu există la Superbet), iar din 24.11 și cotele „Peste X” la „Total game-uri” pentru cel mai slab
-(liniile 4.5–9.5, coloana `odds_tot`); rezultatele arată profitul pe hârtie pe fiecare linie. E urmărire pe hârtie: la 90–96% cotele
+workflow-ul le comite, ca să nu se piardă. T3, F3 (16.11), T5 (23.11) și T4 (14.12,
+89,2% față de 91,7% așteptat) au fost scoase; rândurile lor vechi rămân în jurnal
+(coloanele `odds` / `odds_tot` țin cotele Superbet notate la T4). E urmărire pe hârtie: la 90–96% cotele
 sunt ~1,02–1,10.
 
 Rezultatul unei alerte: 🎾 set 1 = favoritul a câștigat meciul; 📉 game-uri =

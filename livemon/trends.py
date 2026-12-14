@@ -1,18 +1,19 @@
 """Tendințe de >= 90% urmărite pe hârtie (cercetarea din 04–05.11.2026).
 
-Dimineața se aleg meciurile zilei pentru 7 reguli (3 tenis, 4 fotbal), se
+Dimineața se aleg meciurile zilei pentru 6 reguli (2 tenis, 4 fotbal), se
 salvează în data/trends_log.csv (comis de workflow, ca să nu se piardă) și a
 doua zi se completează rezultatul. Ținta e cât de des se repetă rezultatul,
 nu profitul: la 90–96% cotele sunt ~1,02–1,10. T3 (favorit sub ~1,20 câștigă) și
 F3 (gol în repriza a doua) au fost scoase pe 16.11: 89,0% / 88,3% față de 91,2% / 90,8%
-așteptat; T5 (favorit sub ~1,07 câștigă și sub 26,5) pe 23.11: 90,2% față de 93,1%.
+așteptat; T5 (favorit sub ~1,07 câștigă și sub 26,5) pe 23.11: 90,2% față de 93,1%;
+T4 (outsiderul face >= 5 game-uri) pe 14.12: 89,2% față de 91,7%, două săptămâni
+la rând sub 88%. Testele cu cotele Superbet la T4 (handicap, total game-uri) s-au
+închis pe 07.12, fără profit.
 Rândurile lor vechi rămân în jurnal.
 
 Tenis (oferta prematch Superbet; p = probabilitatea favoritului din cote, fără marjă):
 - T1  p < 0,70 (meci echilibrat)        -> outsiderul face >= 4 game-uri   (~94,5%)
 - T2  p >= 0,85                         -> favoritul câștigă la −1,5 game-uri (~92,4%)
-- T4  bărbați, outsiderul are >= 10 meciuri în istoric și face în medie
-      >= 9 game-uri când pierde        -> outsiderul face >= 5 game-uri   (~91,7%)
 Fotbal (programul și istoricul BetExplorer; fără amicale și cupe; ambele echipe
 cu >= 5 meciuri în ultimele 10, liga cu >= 30 de meciuri în istoric):
 - F1  golaveraj/meci în ligă gazdă − oaspete >= 1,5 și goluri așteptate gazdă >= 1,8
@@ -27,9 +28,7 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
-import gzip
 import html
-import io
 import logging
 import re
 import time
@@ -42,8 +41,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from .superbet import LiveMatch, fetch_event_markets, parse_live_event
-from .ticket import HISTORY_URL, short_name
+from .superbet import LiveMatch, parse_live_event
 
 logger = logging.getLogger(__name__)
 
@@ -57,20 +55,11 @@ SHOW = 6  # câte meciuri afișăm pe regulă (le urmărim pe toate)
 # postării de a doua zi; rândurile poartă data postării.
 WINDOW = dt.timedelta(hours=24)
 WON, LOST, VOID = "won", "lost", "void"
+# odds / odds_tot: cotele T4 (scoasă pe 14.12), păstrate pentru rândurile vechi.
 LOG_COLUMNS = ["date", "rule", "ref", "start_utc", "home", "away", "info", "result", "score", "odds", "odds_tot"]
-# T4: cotele Superbet „Peste X” la „Total game-uri <cel mai slab>” (cerute pe 24.11),
-# pentru liniile din TOT_LINES; profitul pe hârtie apare în rezultate.
-TOT_LINES = (4.5, 5.5, 6.5, 7.5, 8.5, 9.5)
-# T4: cota Superbet la handicap pentru cel mai slab (+X game-uri). Superbet nu are
-# „peste 4.5 game-uri” pe jucător, dar pe istoric jucătorii T4 acoperă +4.5/+5.5
-# cu 4–12 puncte mai des decât ceilalți la aceeași cotă a favoritului.
-HCP_MARKET = "Handicap game-uri"
-HCP_LINES = (3.5, 4.5, 5.5)
-
 RULES = {
     "T1": ("🎾", "Meci echilibrat → cel mai slab face ≥4 game-uri", 94.5),
     "T2": ("🎾", "Favorit sub ~1,13 → câștigă la handicap −1,5 game-uri", 92.4),
-    "T4": ("🎾", "Bărbați, cel mai slab pierde strâns → face ≥5 game-uri", 91.7),
     "F1": ("⚽", "Gazda mult mai bună → gazda marchează", 94.2),
     "F2": ("⚽", "Gazda mult mai bună → gazda nu pierde (1X)", 93.6),
     "F4": ("⚽", "Ligă „închisă” → sub 4.5 goluri", 90.0),
@@ -110,55 +99,6 @@ def match_games(sets: list[tuple[int, int]]) -> Optional[tuple[bool, int, int]]:
     return wa > wb, ga, gb
 
 
-def _parse_sets(score: str) -> list[tuple[int, int]]:
-    out = []
-    for tok in (score or "").split():
-        m = re.match(r"^(\d+)-(\d+)", tok)
-        if not m:
-            return []
-        out.append((int(m.group(1)), int(m.group(2))))
-    return out
-
-
-@dataclass
-class PlayerStats:
-    n: int          # meciuri terminate normal, tot istoricul
-    male: bool
-    lose_games: Optional[float]  # media game-urilor când pierde (ultimele 30, >= 3 înfrângeri)
-
-
-def tennis_stats(rows: list[dict]) -> dict[str, PlayerStats]:
-    """Din istoricul TennisExplorer (results.csv.gz), pe nume scurt ("visker n.")."""
-    n: dict[str, int] = defaultdict(int)
-    last: dict[str, deque] = defaultdict(lambda: deque(maxlen=30))  # (a câștigat, game-uri proprii)
-    male: dict[str, bool] = {}
-    for r in sorted(rows, key=lambda r: (r["date"], r.get("match_id", ""))):
-        g = match_games(_parse_sets(r.get("score", "")))
-        if g is None or not g[0]:
-            continue
-        w, lo = r["winner_name"].lower(), r["loser_name"].lower()
-        for name, won, games in ((w, True, g[1]), (lo, False, g[2])):
-            n[name] += 1
-            last[name].append((won, games))
-            male[name] = r.get("tour_type") == "atp-single"
-    out = {}
-    for name, cnt in n.items():
-        h = list(last[name])
-        lost = [x[1] for x in h if not x[0]]
-        out[name] = PlayerStats(cnt, male[name], sum(lost) / len(lost) if len(h) >= 5 and len(lost) >= 3 else None)
-    return out
-
-
-def fetch_tennis_rows(timeout: float = 60.0) -> list[dict]:
-    try:
-        resp = requests.get(HISTORY_URL, timeout=timeout)
-        resp.raise_for_status()
-        return list(csv.DictReader(io.StringIO(gzip.decompress(resp.content).decode())))
-    except (requests.RequestException, OSError, ValueError) as exc:
-        logger.warning("Tendințe: nu pot citi istoricul de tenis: %s", exc)
-        return []
-
-
 def _start(m: LiveMatch) -> Optional[dt.datetime]:
     try:
         return dt.datetime.strptime(m.start_time, "%Y-%m-%d %H:%M:%S").replace(tzinfo=dt.timezone.utc)
@@ -166,8 +106,7 @@ def _start(m: LiveMatch) -> Optional[dt.datetime]:
         return None
 
 
-def tennis_selections(offer: list[LiveMatch], stats: dict[str, PlayerStats], today: dt.date,
-                      now: dt.datetime) -> list[dict]:
+def tennis_selections(offer: list[LiveMatch], today: dt.date, now: dt.datetime) -> list[dict]:
     out, seen = [], set()
     for m in offer:
         start = _start(m)
@@ -188,9 +127,6 @@ def tennis_selections(offer: list[LiveMatch], stats: dict[str, PlayerStats], tod
             rules.append(("T1", f"fav={side};p={p:.3f};{dog} ≥4 game-uri;{odds}"))
         if p >= 0.85:
             rules.append(("T2", f"fav={side};p={p:.3f};{fav} −1,5 game-uri;{odds}"))
-        st = stats.get(short_name(dog))
-        if st and st.male and st.n >= 10 and st.lose_games is not None and st.lose_games >= 9:
-            rules.append(("T4", f"fav={side};p={p:.3f};{dog} ≥5 game-uri (media {st.lose_games:.1f} când pierde);{odds}"))
         out += [dict(base, rule=r, info=i) for r, i in rules]
     return out
 
@@ -482,128 +418,6 @@ def save_log(rows: list[dict], path: Path = LOG_PATH) -> None:
         w.writerows({k: r.get(k, "") for k in LOG_COLUMNS} for r in rows)
 
 
-def handicap_odds(markets: list[dict], player: str) -> dict[float, float]:
-    """Cotele active "<player> (+X)" din piața "Handicap game-uri", pentru X din HCP_LINES."""
-    out = {}
-    for market in markets:
-        if market.get("name") != HCP_MARKET:
-            continue
-        for odd in market.get("odds") or []:
-            name = (odd.get("metadata") or {}).get("name", "")
-            if odd.get("status", 1) != 1 or not odd.get("price") or not name.startswith(player + " ("):
-                continue
-            try:
-                line = float(name[len(player) + 2:].rstrip(")"))
-            except ValueError:
-                continue
-            if line in HCP_LINES:
-                out[line] = float(odd["price"])
-    return out
-
-
-def _dog(row: dict) -> str:
-    return row["away"] if _info(row).get("fav") == "home" else row["home"]
-
-
-def total_odds(markets: list[dict], player: str) -> dict[float, float]:
-    """Cotele active "Peste X" din "Total game-uri <player>", pentru X din TOT_LINES."""
-    out = {}
-    for market in markets:
-        if market.get("name") != f"Total game-uri {player}":
-            continue
-        for odd in market.get("odds") or []:
-            meta = odd.get("metadata") or {}
-            total = (meta.get("specifiers") or {}).get("total")
-            if (odd.get("status", 1) != 1 or not odd.get("price") or total is None
-                    or not meta.get("name", "").startswith("Peste")):
-                continue
-            try:
-                line = float(total)
-            except ValueError:
-                continue
-            if line in TOT_LINES:
-                out[line] = float(odd["price"])
-    return out
-
-
-def _fmt_odds(odds: dict[float, float]) -> str:
-    return ";".join(f"{k:g}:{v:.2f}" for k, v in sorted(odds.items()))
-
-
-def add_t4_odds(rows: list[dict], day: str, markets=fetch_event_markets) -> int:
-    """Notează cotele celui mai slab (handicap și total game-uri) la meciurile T4 din `day`."""
-    n = 0
-    for r in rows:
-        if r["rule"] != "T4" or r["date"] != day or (r.get("odds") and r.get("odds_tot")):
-            continue
-        ms = markets(int(r["ref"])) or []
-        hcp, tot = handicap_odds(ms, _dog(r)), total_odds(ms, _dog(r))
-        if hcp and not r.get("odds"):
-            r["odds"] = _fmt_odds(hcp)
-        if tot and not r.get("odds_tot"):
-            r["odds_tot"] = _fmt_odds(tot)
-        n += bool(hcp or tot)
-    return n
-
-
-def _parse_odds(text: str) -> dict[float, float]:
-    out = {}
-    for part in (text or "").split(";"):
-        k, _, v = part.partition(":")
-        try:
-            out[float(k)] = float(v)
-        except ValueError:
-            continue
-    return out
-
-
-def t4_handicap_text(rows: list[dict]) -> str:
-    """Profitul pe hârtie (miză 1) la handicapul Superbet pentru cel mai slab, pe linie."""
-    stats = {k: [0, 0, 0.0] for k in HCP_LINES}  # pariuri, câștigate, unități
-    for r in rows:
-        if r["rule"] != "T4" or r["result"] not in (WON, LOST) or not r.get("odds"):
-            continue
-        g = match_games(_parse_sets(r["score"]))
-        if g is None:
-            continue
-        _, gh, ga = g
-        fav_home = _info(r).get("fav") == "home"
-        diff = (gh - ga) if fav_home else (ga - gh)  # game-uri favorit − cel mai slab
-        for line, price in _parse_odds(r["odds"]).items():
-            st = stats[line]
-            st[0] += 1
-            if diff < line:
-                st[1] += 1
-                st[2] += price - 1
-            else:
-                st[2] -= 1
-    parts = [f"+{k:g}: {w}/{n}, {u:+.2f} u" for k, (n, w, u) in stats.items() if n]
-    return "   💰 handicap Superbet pt. cel mai slab (total): " + "; ".join(parts) if parts else ""
-
-
-def t4_total_text(rows: list[dict]) -> str:
-    """Profitul pe hârtie (miză 1) la „Peste X” game-uri pentru cel mai slab, pe linie."""
-    stats = {k: [0, 0, 0.0] for k in TOT_LINES}
-    for r in rows:
-        if r["rule"] != "T4" or r["result"] not in (WON, LOST) or not r.get("odds_tot"):
-            continue
-        g = match_games(_parse_sets(r["score"]))
-        if g is None:
-            continue
-        _, gh, ga = g
-        dog_games = ga if _info(r).get("fav") == "home" else gh
-        for line, price in _parse_odds(r["odds_tot"]).items():
-            st = stats[line]
-            st[0] += 1
-            if dog_games > line:
-                st[1] += 1
-                st[2] += price - 1
-            else:
-                st[2] -= 1
-    parts = [f"peste {k:g}: {w}/{n}, {u:+.2f} u" for k, (n, w, u) in stats.items() if n]
-    return "   💰 game-uri Superbet pt. cel mai slab (total): " + "; ".join(parts) if parts else ""
-
-
 def resolve_tennis(rows: list[dict], finished_tennis: dict[int, dict]) -> int:
     n = 0
     for r in rows:
@@ -670,8 +484,6 @@ def results_text(rows: list[dict], day: str, prefix: str = "") -> str:
         lines.append(f"{icon} {rule} {name}: {k}/{len(done)} {_pct(k, len(done))}"
                      + (f", ⏳ {wait} fără rezultat" if wait else "")
                      + f" (total {ka}/{len(allr)} {_pct(ka, len(allr))}, așteptat ~{exp:.0f}%){flag}")
-        if rule == "T4" and (tot := t4_total_text(rows)):
-            lines.append(tot)
         lost = [r for r in done if r["result"] == LOST]
         for r in lost[:3]:
             lines.append(f"   ❌ {r['home']} – {r['away']}: {r['score']}")
@@ -698,11 +510,7 @@ def today_text(rows: list[dict], day: dt.date, prefix: str = "", football_ok: bo
             if rule.startswith("T"):
                 info = _info(r)
                 odds = r["info"].rsplit(";", 1)[-1]
-                hcp = _parse_odds(r.get("odds", ""))
-                tot = _parse_odds(r.get("odds_tot", ""))
-                extra = (" | handicap " + ", ".join(f"+{k:g} @{v:.2f}" for k, v in sorted(hcp.items()))) if hcp else ""
-                extra += (" | game-uri " + ", ".join(f"peste {k:g} @{v:.2f}" for k, v in sorted(tot.items()))) if tot else ""
-                lines.append(f"  {_when(r)} {r['home']} – {r['away']} ({odds}) → {info['text']}{extra}")
+                lines.append(f"  {_when(r)} {r['home']} – {r['away']} ({odds}) → {info['text']}")
             else:
                 league, _, what = r["info"].partition(";")
                 lines.append(f"  {_when(r)} {r['home']} – {r['away']} ({league}) → {what}")
@@ -790,12 +598,7 @@ def morning(now: dt.datetime, offer: list[LiveMatch], finished_tennis: dict[int,
     resolve_tennis(rows, finished_tennis)
     first = not any(r["date"] == today.isoformat() for r in rows)
     if first:
-        stats = tennis_stats(fetch_tennis_rows())
-        rows += tennis_selections(offer, stats, today, now)
-    try:
-        add_t4_odds(rows, today.isoformat())
-    except Exception:  # noqa: BLE001 - cotele sunt doar informație
-        logger.exception("Tendințe: cotele de handicap T4 au eșuat")
+        rows += tennis_selections(offer, today, now)
     need_fb = not any(r["date"] == today.isoformat() and r["rule"].startswith("F") for r in rows)
     football_ok = _football_update(rows, today, now, {}, select=need_fb)
     save_log(rows)
