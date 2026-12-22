@@ -152695,6 +152695,7 @@ CYVIKSIO,2026-12-19T07:00:00+00:00,taiwan,Taiwan: Mulan Football League Women,AC
 IPRCxn3M,2026-12-19T07:00:00+00:00,japan,Japan: J1 League,Gamba Osaka,Machida,0,0,1,0
 lM3eguJa,2026-12-19T07:00:00+00:00,hong-kong,Hong Kong: Premier League,Eastern AA,Lee Man Warriors,0,0,2,1
 t8Cryl35,2026-12-19T07:30:00+00:00,taiwan,Taiwan: Mulan Football League Women,Taichung Blue W,Kaohsiung W,1,0,2,1
+O6llPqZA,2026-12-19T08:00:00+00:00,lesotho,Lesotho: Premier League,LCS,Majantja,0,1,0,1
 ATB8ugX0,2026-12-19T08:30:00+00:00,vietnam,Vietnam: V.League 2,Long An,Becamex HCMC,0,2,0,4
 C8O2Ud2L,2026-12-19T08:30:00+00:00,indonesia,Indonesia: Championship,De Red,Persela Lamongan,0,0,0,0
 Kj9Hayyp,2026-12-19T08:30:00+00:00,malaysia,Malaysia: Super League,Penang,Negeri Sembilan,0,1,0,3
@@ -152856,6 +152857,7 @@ tv5bF0VN,2026-12-19T12:30:00+00:00,belgium,Belgium: Super League Women,Gent W,Cl
 viC7x34m,2026-12-19T12:30:00+00:00,england,England: National League,Hornchurch,Harrogate,1,1,2,2
 vwN1A0th,2026-12-19T12:30:00+00:00,albania,Albania: Abissnet Superiore,Vora,Laci,0,0,1,0
 xMdGxCvS,2026-12-19T12:30:00+00:00,cyprus,Cyprus: Division 2,Apea Akrotiriou,Ayia Napa,1,0,1,0
+xMxJokHr,2026-12-19T12:30:00+00:00,cyprus,Cyprus: Division 2,Anagennisi Derynia,Halkanoras,0,1,1,2
 h8Pc3hSP,2026-12-19T12:35:00+00:00,saudi-arabia,Saudi Arabia: Division 2,Hottain,Afief,0,0,1,0
 00NCukzJ,2026-12-19T12:40:00+00:00,saudi-arabia,Saudi Arabia: Division 2,Wej SC,Al Taraji,0,0,0,0
 6uNvNRNb,2026-12-19T12:45:00+00:00,england,England: WSL,Aston Villa W,London City Lionesses W,0,0,0,1
@@ -152897,6 +152899,8 @@ Op35NUEU,2026-12-19T13:00:00+00:00,burundi,Burundi: Primus League,Inter Star,Pan
 QatJzRgf,2026-12-19T13:00:00+00:00,algeria,Algeria: Ligue 1,El Biar,Biskra,0,0,0,1
 QqAB60TH,2026-12-19T13:00:00+00:00,algeria,Algeria: Ligue 2,CR Beni Thour,Telaghema,1,0,2,4
 QybIzIIq,2026-12-19T13:00:00+00:00,greece,Greece: Gamma Ethniki - Group 2,Akrites Sykeon,Mpam,0,0,0,2
+S6oP4ZN9,2026-12-19T13:00:00+00:00,greece,Greece: Gamma Ethniki - Group 7,Telos Agras,Asteras Vlachioti,1,1,4,1
+SMXEaopT,2026-12-19T13:00:00+00:00,italy,Italy: Primavera 2,Padova U19,Vicenza U19,1,0,3,0
 SW8QKjlS,2026-12-19T13:00:00+00:00,algeria,Algeria: Ligue 2,ASM Oran,Kolea,2,0,2,1
 Slb7SIm3,2026-12-19T13:00:00+00:00,jordan,Jordan: Jordan Cup,Al Wehdat,Ittihad Al Ramtha,1,0,3,1
 Sn9Xbqzi,2026-12-19T13:00:00+00:00,greece,Greece: Gamma Ethniki - Group 7,Iraklis Xylokastrou,Panthouriakos,0,0,1,1
@@ -152909,6 +152913,7 @@ Wnz9KNlB,2026-12-19T13:00:00+00:00,africa,Africa: CAF Confederation Cup,Red Arro
 WpiYW9yp,2026-12-19T13:00:00+00:00,qatar,Qatar: QSL Cup,Al Duhail,Al Markhiya,1,1,1,1
 YRGaEr0m,2026-12-19T13:00:00+00:00,malta,Malta: FA Trophy,Mgarr,Attard,0,0,1,0
 bkdQYemd,2026-12-19T13:00:00+00:00,greece,Greece: Gamma Ethniki - Group 2,Iraklis Thermaikou,PAOK Kristonis,0,0,0,0
+bolA5e1b,2026-12-19T13:00:00+00:00,greece,Greece: Gamma Ethniki - Group 1,Xanthi,Aetos Ofryniou,2,0,4,0
 d6aKYCF7,2026-12-19T13:00:00+00:00,turkey,Turkey: 1. Lig,Erokspor,Bandirmaspor,4,1,8,1
 dU73D8t2,2026-12-19T13:00:00+00:00,algeria,Algeria: Ligue 2,Harrach,Mostaganem,0,0,0,0
 ddEvG6U9,2026-12-19T13:00:00+00:00,italy,Italy: Primavera 2,Venezia U19,Renate U19,0,0,0,0
@@ -152916,11 +152921,13 @@ dlbcZk3L,2026-12-19T13:00:00+00:00,algeria,Algeria: Ligue 2,Saida,Tlemcen,2,0,2,
 f9gf7dJE,2026-12-19T13:00:00+00:00,tunisia,Tunisia: Ligue Professionnelle 1,Metlaoui,CA Bizertin,0,0,0,1
 f9mDpQP1,2026-12-19T13:00:00+00:00,netherlands,Netherlands: Tweede Divisie,Kozakken Boys,RKAV Volendam,1,1,2,3
 fg7ntveM,2026-12-19T13:00:00+00:00,greece,Greece: Gamma Ethniki - Group 2,Kilkisiakos,Poseidonas Michanionas,0,0,1,1
+fgmH6egc,2026-12-19T13:00:00+00:00,greece,Greece: Gamma Ethniki - Group 7,Korinthos,Pelopas Kiatou,0,1,0,2
 hflVyqH8,2026-12-19T13:00:00+00:00,spain,Spain: LaLiga2,Sabadell,Las Palmas,0,0,2,1
 jsM2LNTg,2026-12-19T13:00:00+00:00,zambia,Zambia: Super League,Roan United,Green Eagles,0,0,1,1
 l29p05W0,2026-12-19T13:00:00+00:00,netherlands,Netherlands: Eredivisie Women,Den Haag W,PEC Zwolle W,0,3,1,5
 lEeXqMec,2026-12-19T13:00:00+00:00,greece,Greece: Gamma Ethniki - Group 2,Makedonikos,Finikas Polichnis,1,0,2,1
 lM3Vwrmf,2026-12-19T13:00:00+00:00,rwanda,Rwanda: Premier League,Kiyovu,Gicumbi,0,0,1,0
+lzqhJDL5,2026-12-19T13:00:00+00:00,greece,Greece: Gamma Ethniki - Group 7,Asteras Amaliadas,Panthyreatikos,1,0,2,0
 nHeYrf9F,2026-12-19T13:00:00+00:00,england,England: Premier League U18,Liverpool U18,Newcastle Utd U18,1,0,4,0
 rstVOSa5,2026-12-19T13:00:00+00:00,zambia,Zambia: Super League,Nchanga Rangers,Nkana,1,0,2,0
 tWv75Us9,2026-12-19T13:00:00+00:00,qatar,Qatar: QSL Cup,Al Bidda,Al Sailiya,1,0,1,0
@@ -152930,6 +152937,7 @@ vcPTnNKO,2026-12-19T13:00:00+00:00,germany,Germany: Bundesliga Women,1.FC Nurnbe
 vw5P1D0N,2026-12-19T13:00:00+00:00,greece,Greece: Gamma Ethniki - Group 1,Pontion Nea Amisos,MAS Ardas Kastanion,1,0,2,0
 xUz7UvBj,2026-12-19T13:00:00+00:00,lesotho,Lesotho: Premier League,Lifofane,Linare,0,0,0,2
 z9jediOp,2026-12-19T13:00:00+00:00,greece,Greece: Gamma Ethniki - Group 1,Apollon Paralimniou,Doxa Dramas,0,3,1,5
+zXlX2DhM,2026-12-19T13:00:00+00:00,greece,Greece: Gamma Ethniki - Group 7,Loutraki,Panargiakos,2,0,4,1
 zwnyNLDb,2026-12-19T13:00:00+00:00,algeria,Algeria: Ligue 2,MO Constantine,Magra,1,0,2,0
 hUCdMTQH,2026-12-19T13:15:00+00:00,sudan,Sudan: Premier League,Merikh Kosti,Umm Mughad,1,0,4,1
 2PesOwXQ,2026-12-19T13:30:00+00:00,italy,Italy: Serie D - Group C,Mestre,Union Clodiense,1,0,3,0
@@ -152942,7 +152950,7 @@ KY19dg2N,2026-12-19T13:30:00+00:00,italy,Italy: Primavera 2,Bari U19,Frosinone U
 KdU617FG,2026-12-19T13:30:00+00:00,italy,Italy: Primavera 2,Modena U19,Mantova U19,0,0,1,1
 MJPAHOnS,2026-12-19T13:30:00+00:00,italy,Italy: Serie C - Group C,Sorrento,Potenza,1,0,1,1
 OAjrx8E5,2026-12-19T13:30:00+00:00,italy,Italy: Serie C - Group B,Torres,Vis Pesaro,0,0,2,0
-YLu5snOp,2026-12-19T13:30:00+00:00,italy,Italy: Primavera 2,Cittadella U19,Sudtirol U19,0,0,0,1
+YLu5snOp,2026-12-19T13:30:00+00:00,italy,Italy: Primavera 2,Cittadella U19,Sudtirol U19,1,1,2,1
 dzsV4o3M,2026-12-19T13:30:00+00:00,italy,Italy: Serie C - Group C,Cosenza,Barletta,0,3,0,3
 fNGUimGU,2026-12-19T13:30:00+00:00,netherlands,Netherlands: Tweede Divisie,Rijnsburgse Boys,Spakenburg,0,1,1,1
 j3LYWz6T,2026-12-19T13:30:00+00:00,indonesia,Indonesia: Championship,Persiraja Aceh,PSMS Medan,1,0,1,0
@@ -152964,12 +152972,15 @@ IJj1HK7b,2026-12-19T13:45:00+00:00,eswatini,Eswatini: Swazi MTN Premier League,Y
 2cep2xY0,2026-12-19T14:00:00+00:00,italy,Italy: Serie B,Benevento,Pisa,2,1,4,1
 2sy34tSI,2026-12-19T14:00:00+00:00,wales,Wales: Cymru North,Rhyl,Llanuwchllyn,2,0,3,2
 4GYI3sI0,2026-12-19T14:00:00+00:00,france,France: Seconde Ligue Women,Grenoble W,St Etienne W,0,2,2,3
+6TMdFgrI,2026-12-19T14:00:00+00:00,angola,Angola: Girabola,Cabinda,Caala,1,0,1,1
 6e3g2KpQ,2026-12-19T14:00:00+00:00,san-marino,San Marino: Campionato Sammarinese,La Fiorita,Juvenes/Dogana,1,1,2,1
 6ecyC446,2026-12-19T14:00:00+00:00,croatia,Croatia: HNL,Varazdin,Lok. Zagreb,0,0,2,2
 A9FpbZSi,2026-12-19T14:00:00+00:00,lebanon,Lebanon: Premier League,Al Ansar,Nejmeh SC,1,5,2,5
+AHHK0oJF,2026-12-19T14:00:00+00:00,botswana,Botswana: Premier League,Nico United,Tafic FC,1,0,1,1
 E3ZUBnAU,2026-12-19T14:00:00+00:00,romania,Romania: Superliga,Petrolul,FC Voluntari,1,1,4,1
 Gloxxnz8,2026-12-19T14:00:00+00:00,italy,Italy: Serie A,Sassuolo,Parma,0,1,4,1
 IDu9TWgM,2026-12-19T14:00:00+00:00,england,England: Premier League 2,Brentford U21,Crystal Palace U21,1,1,2,2
+IsLSbPmS,2026-12-19T14:00:00+00:00,botswana,Botswana: Premier League,Morupule,Centre Chiefs,0,0,1,2
 MLveoxF5,2026-12-19T14:00:00+00:00,italy,Italy: Serie D - Group D,Solbiatese,Varesina,0,1,0,2
 O2dtBhHG,2026-12-19T14:00:00+00:00,italy,Italy: Primavera 2,Perugia U19,Spezia U19,1,1,1,4
 OlZ3BwJ6,2026-12-19T14:00:00+00:00,italy,Italy: Primavera 1,Bologna U20,Cesena U20,3,1,4,2
@@ -152979,9 +152990,11 @@ fHXf62c6,2026-12-19T14:00:00+00:00,wales,Wales: Cymru North,Denbigh,Guilsfield,0
 fXix4b3l,2026-12-19T14:00:00+00:00,italy,Italy: Serie B,Juve Stabia,Mantova,1,0,1,2
 hbSA5Bvg,2026-12-19T14:00:00+00:00,italy,Italy: Serie B,L.R. Vicenza,Sudtirol,0,0,0,1
 jHhuiXPp,2026-12-19T14:00:00+00:00,italy,Italy: Primavera 2,Catanzaro U19,Monopoli U19,0,0,1,1
+nL31bFXA,2026-12-19T14:00:00+00:00,italy,Italy: Primavera 2,Avellino U19,Pescara U19,0,0,1,0
 niUn8OSg,2026-12-19T14:00:00+00:00,wales,Wales: Cymru North,Bala,Penrhyncoch,1,0,2,0
 pb669KuR,2026-12-19T14:00:00+00:00,italy,Italy: Serie B,Padova,Cesena,2,0,2,0
 pvGCmwJ7,2026-12-19T14:00:00+00:00,italy,Italy: Serie B,Carrarese,Avellino,1,0,1,1
+x4JC27l3,2026-12-19T14:00:00+00:00,botswana,Botswana: Premier League,Orapa United,Sua Flamingoes,0,1,1,1
 xvfPdb8m,2026-12-19T14:00:00+00:00,san-marino,San Marino: Campionato Sammarinese,Cosmos,Tre Fiori,0,0,1,1
 xxZDXqTh,2026-12-19T14:00:00+00:00,wales,Wales: Cymru South,Pontardawe,Aberystwyth,0,1,1,4
 44W2Uk3k,2026-12-19T14:30:00+00:00,germany,Germany: Bundesliga,Augsburg,Paderborn,0,1,3,2
@@ -152997,6 +153010,7 @@ SOxPyYAF,2026-12-19T14:30:00+00:00,germany,Germany: Bundesliga,Bayer Leverkusen,
 Wx7rXsTI,2026-12-19T14:30:00+00:00,france,France: Coupe de France,Chambly,Epinal,2,0,4,0
 boKfDLX2,2026-12-19T14:30:00+00:00,spain,Spain: Tercera RFEF - Group 15,Ezcabarte,Cortes,2,0,2,0
 fyOlSqKP,2026-12-19T14:30:00+00:00,wales,Wales: Cymru North,Porthmadog,Gresford,0,0,0,0
+hYzw782F,2026-12-19T14:30:00+00:00,spain,Spain: Tercera RFEF - Group 11,Mercadal,Sineu,1,0,3,0
 xIUASTX1,2026-12-19T14:30:00+00:00,germany,Germany: Bundesliga,Mainz,FC Koln,2,1,2,2
 zDWOCQw2,2026-12-19T14:30:00+00:00,spain,Spain: Tercera RFEF - Group 7,Leganes B,CP Parla,1,1,3,2
 A59ca1Id,2026-12-19T14:45:00+00:00,spain,Spain: Tercera RFEF - Group 15,Valle Egues,Izarra,0,0,0,0
@@ -153020,7 +153034,7 @@ p8gLsWAd,2026-12-19T14:45:00+00:00,spain,Spain: Segunda RFEF - Group 1,Llanera,E
 4UiqlxBO,2026-12-19T15:00:00+00:00,england,England: League One,Leyton Orient,Notts County,0,1,0,1
 4bwanKDt,2026-12-19T15:00:00+00:00,england,England: Isthmian League Premier Division,Carshalton,Whitehawk,1,1,3,2
 4jswVR1U,2026-12-19T15:00:00+00:00,england,England: Southern League Premier Central,Alvechurch,Stratford,0,0,1,1
-69KJ6qQM,2026-12-19T15:00:00+00:00,spain,Spain: Tercera RFEF - Group 15,Huarte,Beti Onak,0,0,0,0
+69KJ6qQM,2026-12-19T15:00:00+00:00,spain,Spain: Tercera RFEF - Group 15,Huarte,Beti Onak,1,1,1,2
 6PGrXstf,2026-12-19T15:00:00+00:00,england,England: Championship,Middlesbrough,Portsmouth,0,0,1,0
 6XdqovhS,2026-12-19T15:00:00+00:00,england,England: Southern League Premier Central,Peterborough Sports,Leighton Town,0,0,0,1
 6ZHmUbnQ,2026-12-19T15:00:00+00:00,england,England: League Two,Grimsby,Barnet,1,0,1,1
@@ -153043,6 +153057,7 @@ E9Api3XP,2026-12-19T15:00:00+00:00,england,England: Championship,Southampton,Bla
 EBLvaccn,2026-12-19T15:00:00+00:00,england,England: Isthmian League Premier Division,Maldon & Tiptree,Cheshunt,0,0,1,0
 EFHXAoCD,2026-12-19T15:00:00+00:00,scotland,Scotland: Lowland League,Troon FC,Celtic B,0,3,0,4
 EHClu36D,2026-12-19T15:00:00+00:00,england,England: Isthmian League Premier Division,Burgess Hill,Lewes,1,0,2,2
+ETfZDvl3,2026-12-19T15:00:00+00:00,ghana,Ghana: Division One League,Wa Power,Berekum City,1,0,1,0
 EVmlwUD7,2026-12-19T15:00:00+00:00,spain,Spain: Tercera RFEF - Group 6,Atzeneta,Espanol de San Vicente,1,0,1,1
 EaVFnclo,2026-12-19T15:00:00+00:00,albania,Albania: Abissnet Superiore,Skenderbeu,Partizani,0,0,1,1
 EuV16efJ,2026-12-19T15:00:00+00:00,england,England: League Two,Gillingham,Cheltenham,0,0,1,0
@@ -153060,12 +153075,14 @@ K8IzZ3Bs,2026-12-19T15:00:00+00:00,england,England: Championship,Derby,Lincoln,0
 KEFSpbpK,2026-12-19T15:00:00+00:00,portugal,Portugal: Campeonato Nacional U19,Vizela U19,Feirense U19,0,0,0,1
 KGKMf20J,2026-12-19T15:00:00+00:00,england,England: Southern League Premier South,Hanworth,Uxbridge,0,1,1,2
 KO44GvYN,2026-12-19T15:00:00+00:00,england,England: NPL Premier Division,Alfreton,Lancaster,0,1,1,1
+KOWcLTx1,2026-12-19T15:00:00+00:00,ghana,Ghana: Division One League,New Edubiase,Rospak,0,0,1,0
 KfwW1Zxh,2026-12-19T15:00:00+00:00,belgium,Belgium: Challenger Pro League,Dender,Eupen,0,0,3,1
 Klvk06k5,2026-12-19T15:00:00+00:00,northern-ireland,Northern Ireland: NIFL Premiership,Linfield,Cliftonville,1,1,3,1
 KvkF3DXF,2026-12-19T15:00:00+00:00,spain,Spain: Segunda RFEF - Group 1,Oviedo B,Ourense CF,0,0,2,1
 MoOYotNr,2026-12-19T15:00:00+00:00,england,England: National League South,Billericay,AFC Totton,2,1,2,2
 MyPncySb,2026-12-19T15:00:00+00:00,england,England: Isthmian League Premier Division,St. Albans,Dartford,0,0,0,1
 OA46wGxf,2026-12-19T15:00:00+00:00,portugal,Portugal: Campeonato Nacional U19,Rio Ave U19,Famalicao U19,0,0,0,1
+OMnL4zBk,2026-12-19T15:00:00+00:00,ghana,Ghana: Division One League,Steadfast,Kalibi SC,1,0,2,1
 OWoNwdp2,2026-12-19T15:00:00+00:00,england,England: Southern League Premier Central,Real Bedford,Anstey Nomads,0,2,0,5
 OY6RMGv0,2026-12-19T15:00:00+00:00,england,England: League Two,Port Vale,Rotherham,2,0,3,1
 OYMm0Wsg,2026-12-19T15:00:00+00:00,england,England: National League South,Slough,Dover,1,0,2,0
@@ -153093,6 +153110,7 @@ UwIEF7bS,2026-12-19T15:00:00+00:00,spain,Spain: Tercera RFEF - Group 10,Cadiz CF
 W2UKOPSr,2026-12-19T15:00:00+00:00,england,England: National League North,AFC Telford,Worksop,0,0,0,3
 W4ZsDQrT,2026-12-19T15:00:00+00:00,england,England: NPL Premier Division,Cleethorpes,Leek,0,1,1,2
 WCDish2N,2026-12-19T15:00:00+00:00,scotland,Scotland: Highland League,Invergordon,Clachnacuddin,1,0,4,0
+WCFD7R23,2026-12-19T15:00:00+00:00,ghana,Ghana: Division One League,VC Warriors,KAC Soccer,1,0,4,0
 WCFb06Ws,2026-12-19T15:00:00+00:00,england,England: Southern League Premier South,Frome,Basingstoke,1,1,6,2
 WG9PyIwI,2026-12-19T15:00:00+00:00,spain,Spain: Primera Federacion Women,Albacete W,Real Madrid B W,2,0,3,2
 WUlhn2fE,2026-12-19T15:00:00+00:00,portugal,Portugal: Campeonato Nacional U19,SC Farense U19,Casa Pia U19,1,0,1,2
@@ -153142,6 +153160,7 @@ ncwuBwDr,2026-12-19T15:00:00+00:00,england,England: NPL Premier Division,Warring
 nkDUfy6D,2026-12-19T15:00:00+00:00,england,England: National League South,Maidstone,Walton & Hersham,1,0,1,1
 nqWb3Tp4,2026-12-19T15:00:00+00:00,italy,Italy: Primavera 2,Lecco U19,Entella U19,2,0,4,3
 nsVum1ZF,2026-12-19T15:00:00+00:00,niger,Niger: Super Ligue,Liberte,Nigelec,0,1,0,3
+nsgsCIIF,2026-12-19T15:00:00+00:00,ghana,Ghana: Division One League,Sankara Nationals,Northern City,0,0,1,1
 nyts2SKh,2026-12-19T15:00:00+00:00,northern-ireland,Northern Ireland: NIFL Premiership,Limavady,Larne,0,0,0,1
 pAflqAEj,2026-12-19T15:00:00+00:00,scotland,Scotland: Premiership,Motherwell,Dundee FC,1,0,2,0
 pYUDgkbl,2026-12-19T15:00:00+00:00,spain,Spain: Tercera RFEF - Group 6,Hercules B,Crevillente,0,1,1,1
@@ -153344,6 +153363,7 @@ hWDatflQ,2026-12-19T18:00:00+00:00,spain,Spain: Segunda RFEF - Group 2,Terrassa,
 hbxeopW0,2026-12-19T18:00:00+00:00,malta,Malta: FA Trophy,Birzebbuga,St. Andrews,2,0,3,0
 lrTY5DCD,2026-12-19T18:00:00+00:00,spain,Spain: Segunda RFEF - Group 2,Espanyol B,Manresa,0,0,3,0
 b94Y4lkn,2026-12-19T18:15:00+00:00,israel,Israel: Liga Alef North,Beit Shean,Maccabi Neve Shaanan Eldad,1,0,3,0
+0pPwPh6m,2026-12-19T18:30:00+00:00,gibraltar,Gibraltar: National League,Lions Gibraltar,Europa Point,1,0,2,0
 M7q8gUv2,2026-12-19T18:30:00+00:00,belgium,Belgium: Second Amateur Division Group VFV B,Hades,KRC Mechelen,1,1,1,2
 YTmNcXsJ,2026-12-19T18:30:00+00:00,israel,Israel: Liga Alef North,Hapoel Tirat Karmel,Ironi Nesher,3,1,5,3
 byab3nfD,2026-12-19T18:30:00+00:00,belgium,Belgium: Second Amateur Division Group ACFF,Stade Vervietois,Acren,0,0,2,1
@@ -153602,6 +153622,7 @@ IyzCF2NE,2026-12-20T13:00:00+00:00,greece,Greece: Gamma Ethniki - Group 6,Aris F
 KWlsL3wg,2026-12-20T13:00:00+00:00,malta,Malta: FA Trophy,Hamrun,Sannat Lions,0,0,5,0
 Kb3LDsVi,2026-12-20T13:00:00+00:00,greece,Greece: Gamma Ethniki - Group 3,Makedonikos Siatista,Vatolakkos,3,0,3,0
 MRgur0Q9,2026-12-20T13:00:00+00:00,greece,Greece: Gamma Ethniki - Group 2,Polykastrou,Agiou Nikolaou,0,1,0,3
+O6GjLSxf,2026-12-20T13:00:00+00:00,greece,Greece: Gamma Ethniki - Group 8,Ethnikos Piraeus,PAE Egaleo,0,0,1,0
 OlX90nFE,2026-12-20T13:00:00+00:00,scotland,Scotland: SWPL 1 Women,Glasgow City W,Hearts W,1,1,2,2
 Oz0kyCY8,2026-12-20T13:00:00+00:00,algeria,Algeria: Ligue 2,WA Mostaganem,Hussein Dey,0,0,1,0
 QB2cFhZp,2026-12-20T13:00:00+00:00,greece,Greece: Gamma Ethniki - Group 5,Tamynaikos Aliveriou,Lamia,1,0,2,1
@@ -153781,6 +153802,7 @@ jJRWgpkI,2026-12-20T14:00:00+00:00,italy,Italy: Coppa Italia Women,Bologna W,AS 
 nLcj8HOb,2026-12-20T14:00:00+00:00,italy,Italy: Serie D - Group I,Vibonese,Enna,1,0,2,1
 r3qN4p8U,2026-12-20T14:00:00+00:00,england,England: WSL,West Ham W,Birmingham W,0,1,1,2
 reDrPlV6,2026-12-20T14:00:00+00:00,italy,Italy: Serie D - Group G,Monastir,Ossese,0,0,2,0
+vifgqFFj,2026-12-20T14:00:00+00:00,malta,Malta: FA Trophy,Qala Saints,Tarxien,0,2,1,2
 xUWQ1LnD,2026-12-20T14:00:00+00:00,france,France: Seconde Ligue Women,Roubaix W,Le Mans W,0,0,0,0
 n9V662h3,2026-12-20T14:15:00+00:00,hungary,Hungary: NB I.,Kisvarda,MTK Budapest,0,1,2,2
 4fcVG6JM,2026-12-20T14:30:00+00:00,angola,Angola: Girabola,Primeiro de Maio,Desportivo Huila,0,0,0,0
@@ -153859,7 +153881,7 @@ YHPxc757,2026-12-20T15:00:00+00:00,benin,Benin: Ligue 1,Cavaliers,Pantheres,1,0,
 YR43gha4,2026-12-20T15:00:00+00:00,portugal,Portugal: Liga 3,AD Fafe,Leca,0,1,0,4
 bZLIuvbt,2026-12-20T15:00:00+00:00,portugal,Portugal: Campeonato de Portugal - Group C,SB Castelo Branco,Fazendense,0,0,2,1
 dQ9n7Ltf,2026-12-20T15:00:00+00:00,portugal,Portugal: Campeonato de Portugal - Group B,Uniao Lamas,FC Alpendorada,0,1,2,2
-dhhS0iC7,2026-12-20T15:00:00+00:00,nigeria,Nigeria: NPFL,Abia Warriors,Warri Wolves,1,0,1,0
+dhhS0iC7,2026-12-20T15:00:00+00:00,nigeria,Nigeria: NPFL,Abia Warriors,Warri Wolves,0,0,1,0
 f7dkAdmS,2026-12-20T15:00:00+00:00,ghana,Ghana: Division One League,Real Tamale,Tamale City,0,1,0,1
 hr6Ai04c,2026-12-20T15:00:00+00:00,portugal,Portugal: Liga 3,Covilha,Mafra,0,0,0,1
 htcDUhJl,2026-12-20T15:00:00+00:00,niger,Niger: Super Ligue,Douanes Niamey,AS ZAM,0,0,0,0
@@ -154034,3 +154056,105 @@ lvNawyyG,2026-12-20T20:00:00+00:00,spain,Spain: LaLiga2,Castellon,Granada CF,0,0
 vwNaqHa3,2026-12-20T20:00:00+00:00,jamaica,Jamaica: Premier League,Humble Lions,Tivoli,0,0,0,1
 UeiBWpGa,2026-12-20T20:30:00+00:00,portugal,Portugal: Liga Portugal,Santa Clara,Vitoria Guimaraes,0,0,1,1
 fHujSGyI,2026-12-20T21:00:00+00:00,antigua-barbuda,Antigua & Barbuda: ABFA Premier League,Pigotts Bullets,Greenbay Hoppers,0,0,1,0
+nZlFsOZH,2026-12-20T22:00:00+00:00,suriname,Suriname: SML,Broki,Robinhood,0,0,0,1
+Q32N98Lj,2026-12-20T23:00:00+00:00,antigua-barbuda,Antigua & Barbuda: ABFA Premier League,Potters,Garden Stars,2,2,3,2
+UkAozDMk,2026-12-20T23:00:00+00:00,jamaica,Jamaica: Premier League,Waterhouse,Portmore,0,0,2,0
+OxRYJ6xp,2026-12-21T00:00:00+00:00,guatemala,Guatemala: Liga Nacional,Municipal,Xelaju,1,0,1,1
+xnbfziOq,2026-12-21T00:00:00+00:00,aruba,Aruba: Division di Honor,Bubali,River Plate,4,0,6,0
+llvhhLO7,2026-12-21T08:00:00+00:00,australia,Australia: A-League,Macarthur FC,Central Coast Mariners,2,1,2,3
+Aa6HRkGr,2026-12-21T08:30:00+00:00,indonesia,Indonesia: Super League,Isenmulang Kalteng,PSM Makassar,0,1,2,2
+C6H4LquR,2026-12-21T08:30:00+00:00,indonesia,Indonesia: Liga Nusantara,Pekanbaru,Nusantara,0,0,0,0
+fHgAtCm2,2026-12-21T08:30:00+00:00,indonesia,Indonesia: Liga Nusantara,Persipani Paniai,Persekabpas P.,0,1,0,1
+lnBrE1X0,2026-12-21T08:30:00+00:00,indonesia,Indonesia: Liga Nusantara,Persitara,Pesik,0,0,0,2
+nij2rYIk,2026-12-21T08:30:00+00:00,indonesia,Indonesia: Liga Nusantara,Persinab Nabire,Ngada,0,1,0,1
+rk8zGN2l,2026-12-21T08:30:00+00:00,indonesia,Indonesia: Liga Nusantara,Persikota Tangerang,Persekat,0,0,0,0
+thOU0tZG,2026-12-21T08:30:00+00:00,indonesia,Indonesia: Liga Nusantara,Pasuruan United,Perseden Denpasar,0,0,1,0
+fRWLBsCs,2026-12-21T09:30:00+00:00,myanmar,Myanmar: M League,Chinland,Shan Utd,0,1,1,4
+KIFiMfXO,2026-12-21T10:00:00+00:00,italy,Italy: Primavera 1,Lazio U20,Verona U20,0,1,1,1
+dxUo3DIq,2026-12-21T10:00:00+00:00,india,India: IFL,Bengaluru Utd,Chanmari,0,1,0,1
+p0N447in,2026-12-21T10:00:00+00:00,kenya,Kenya: Premier League,Ulinzi Stars,APS Bomet,2,0,3,1
+tE7CtKkF,2026-12-21T10:30:00+00:00,azerbaijan,Azerbaijan: Premier League,Imisli FK,Sabah FC,0,4,0,5
+0jUK0PjB,2026-12-21T11:00:00+00:00,kenya,Kenya: Premier League,Migori,Bandari,1,0,2,1
+KttbXxTQ,2026-12-21T11:00:00+00:00,vietnam,Vietnam: V.League 1,Bac Ninh,Thanh Hoa,0,1,0,1
+Mkj4Be67,2026-12-21T11:00:00+00:00,vietnam,Vietnam: V.League 1,Da Nang,Cong An Ha Noi,1,2,2,3
+hQQC2oMb,2026-12-21T11:00:00+00:00,kenya,Kenya: Premier League,Shabana,KCB,0,1,0,1
+nTsjZbbE,2026-12-21T11:00:00+00:00,vietnam,Vietnam: V.League 1,Hai Phong,Ho Chi Minh,0,2,1,3
+CtdlsgGk,2026-12-21T12:00:00+00:00,kenya,Kenya: Super League,Naivas FC,Spitfire FC,0,0,1,1
+KhYSdkto,2026-12-21T12:00:00+00:00,saudi-arabia,Saudi Arabia: Division 1,Al Jeel,Al Bukiryah,2,0,2,1
+QX9Xt0YA,2026-12-21T12:00:00+00:00,turkey,Turkey: U19 League,Trabzonspor U19,Kocaelispor U19,0,2,0,2
+lz9oaCF6,2026-12-21T12:00:00+00:00,kenya,Kenya: Premier League,Mara Sugar,Muranga,0,0,0,1
+nBtd4Fu9,2026-12-21T12:00:00+00:00,indonesia,Indonesia: Liga Nusantara,Persikutim,Donggala United,2,1,2,1
+reg9vxmg,2026-12-21T12:00:00+00:00,italy,Italy: Primavera 1,Sassuolo U20,AS Roma U20,1,1,1,1
+zieLehVr,2026-12-21T12:00:00+00:00,kenya,Kenya: Super League,Sofapaka,Kisumu All-Stars,0,0,0,0
+jPWTRGjl,2026-12-21T12:15:00+00:00,vietnam,Vietnam: V.League 1,Hanoi FC,Nam Dinh,1,1,1,3
+tt8mHJRa,2026-12-21T12:25:00+00:00,saudi-arabia,Saudi Arabia: Division 1,Al Orubah,Al Wehda,1,0,2,2
+bFBnVnxh,2026-12-21T12:30:00+00:00,ethiopia,Ethiopia: Premier League,Ethiopia Nigd Bank,Hadiya Hossana,0,0,0,0
+Eg6eFcdC,2026-12-21T12:35:00+00:00,saudi-arabia,Saudi Arabia: Division 1,Al Ula,Al Taee,3,0,4,1
+0K981LeK,2026-12-21T12:45:00+00:00,oman,Oman: Professional League,Ibri,Al Nahda,0,0,0,0
+djevdaJs,2026-12-21T12:50:00+00:00,oman,Oman: Professional League,Sohar,Al Nasr,0,0,0,1
+0vOWSVY8,2026-12-21T13:00:00+00:00,tunisia,Tunisia: Ligue 2,Megrine,Chebba,2,2,2,2
+27WiLvXa,2026-12-21T13:00:00+00:00,tunisia,Tunisia: Ligue 2,Bouchamma,Moknine,2,0,4,1
+6wj4ANIs,2026-12-21T13:00:00+00:00,tunisia,Tunisia: Ligue 2,Msaken,Sfax Railways,1,0,1,1
+8d7V2fGs,2026-12-21T13:00:00+00:00,kenya,Kenya: Premier League,Tusker,3K FC,0,0,0,0
+AXBmHxRF,2026-12-21T13:00:00+00:00,greece,Greece: Super League 2,Pyrgos,Panthrakikos,0,0,1,1
+GvrUPi0C,2026-12-21T13:00:00+00:00,ethiopia,Ethiopia: Premier League,Negele Arsi Ketema,Welwalo Adigrat,1,0,2,0
+ILuziVSF,2026-12-21T13:00:00+00:00,qatar,Qatar: QSL Cup,Umm-Salal,Shamal,0,0,0,0
+Q7nK6uI6,2026-12-21T13:00:00+00:00,tunisia,Tunisia: Ligue 2,BS Bouhajla,AS Gabes,1,0,1,1
+QRxESMvQ,2026-12-21T13:00:00+00:00,tunisia,Tunisia: Ligue 2,OC Kerkennah,Sporting Ben Arous,0,1,0,2
+YXkS4JnJ,2026-12-21T13:00:00+00:00,tunisia,Tunisia: Ligue 2,AS Agareb,Soliman,0,0,1,1
+dATqN02m,2026-12-21T13:00:00+00:00,tunisia,Tunisia: Ligue 2,US Tataouine,ES Beni-Khalled,0,0,0,0
+tA5w1Ypf,2026-12-21T13:00:00+00:00,kenya,Kenya: Premier League,Police FC,Gor Mahia,0,1,2,2
+vilC81mf,2026-12-21T13:00:00+00:00,tunisia,Tunisia: Ligue 2,EM Mahdia,Stade Soussien,1,0,3,1
+xbhT3SwS,2026-12-21T13:00:00+00:00,dr-congo,DR Congo: Ligue 1,Saint-Luc,Don Bosco,0,1,0,1
+zaTErIKj,2026-12-21T13:00:00+00:00,greece,Greece: Super League 2,Asteras Tripolis B,Panionios,0,1,0,2
+KrL0Y2kR,2026-12-21T13:30:00+00:00,india,India: IWL Women,Garhwal United W,Nita FA W,0,1,2,3
+C0UqOBZm,2026-12-21T14:00:00+00:00,azerbaijan,Azerbaijan: Premier League,Safa Baku,Qarabag,1,1,2,2
+GOVeDalf,2026-12-21T14:00:00+00:00,italy,Italy: Primavera 1,Albinoleffe U20,Torino U20,1,2,2,3
+S8tpkYal,2026-12-21T14:00:00+00:00,turkey,Turkey: 1. Lig,Mardin 1969,Pendikspor,0,0,1,1
+rVkjWGUb,2026-12-21T14:00:00+00:00,india,India: ISL,Mumbai City,Inter Kashi,1,0,1,0
+Y3M0I8df,2026-12-21T14:30:00+00:00,cameroon,Cameroon: Elite One,Aigle Moungo,Dynamo Douala,0,2,0,5
+06fzAZ4k,2026-12-21T14:45:00+00:00,saudi-arabia,Saudi Arabia: Saudi Professional League,Al Riyadh,Al Hilal,0,3,0,4
+AFrMMYYQ,2026-12-21T15:00:00+00:00,nigeria,Nigeria: NPFL,Ranchers Bees,Kun Khalifa,1,1,4,1
+Yo3AsKg3,2026-12-21T15:00:00+00:00,ghana,Ghana: Division One League,Ebony FC,Pac Academy,3,2,3,4
+b9KJoptp,2026-12-21T15:00:00+00:00,ghana,Ghana: Division One League,Dormaa,Mighty Royals,1,1,2,1
+jXdfhHI6,2026-12-21T15:10:00+00:00,oman,Oman: Professional League,Al Shabab,Saham,2,1,3,1
+r7gnfwlf,2026-12-21T15:10:00+00:00,oman,Oman: Professional League,Fanja SC,Sur Club,0,0,1,0
+EPnLsRk2,2026-12-21T15:30:00+00:00,qatar,Qatar: QSL Cup,Al Mesaimeer,Al Arabi,0,2,2,3
+Qoqrk9cS,2026-12-21T15:30:00+00:00,qatar,Qatar: QSL Cup,Lusail,Al Gharafa,3,0,6,2
+UZq0GhsT,2026-12-21T16:00:00+00:00,bahrain,Bahrain: King's Cup,Al Muharraq,Al Ahli Manama,2,0,3,0
+pS1FLS1B,2026-12-21T16:00:00+00:00,bahrain,Bahrain: King's Cup,Al Ittifaq,Al Khalidiyah,0,0,0,1
+IihMpPmJ,2026-12-21T16:30:00+00:00,gambia,Gambia: GFA League,TMT,Colley Stars,0,0,0,0
+4xW8j303,2026-12-21T17:00:00+00:00,cyprus,Cyprus: Cyprus League,Krasava,Omonia Aradippou,1,0,1,0
+6PC1D8Bs,2026-12-21T17:00:00+00:00,saudi-arabia,Saudi Arabia: Saudi Professional League,Al Ittihad,Al Shabab,2,3,4,4
+A5oIEooo,2026-12-21T17:00:00+00:00,england,England: WSL 2,Bristol City W,Nottingham W,0,1,1,1
+KrLFrrfB,2026-12-21T17:00:00+00:00,turkey,Turkey: Super Lig,Trabzonspor,Kocaelispor,0,0,0,1
+OCi6dG7E,2026-12-21T17:00:00+00:00,turkey,Turkey: 1. Lig,Manisa FK,Sariyer,3,0,6,2
+f9aw7Q5t,2026-12-21T17:00:00+00:00,germany,Germany: Bundesliga Women,Wolfsburg W,Union Berlin W,1,0,4,1
+jFuFULwp,2026-12-21T17:00:00+00:00,cyprus,Cyprus: Cyprus League,Ol. Nicosia,Pafos,1,1,1,1
+lS42VC0f,2026-12-21T17:00:00+00:00,israel,Israel: Leumit League,Ironi Modiin,Hapoel Kfar Saba,0,1,1,1
+p6CHfhbB,2026-12-21T17:00:00+00:00,norway,Norway: Eliteserien,HamKam,Kongsvinger,1,0,1,0
+r96IRUaJ,2026-12-21T17:00:00+00:00,israel,Israel: Leumit League,Hapoel Kfar Shalem,Bnei Yehuda,1,2,2,3
+xWu2ZtJP,2026-12-21T17:00:00+00:00,israel,Israel: Leumit League,Maccabi Jaffa,SC Ashdod,0,1,1,2
+zeawDo2M,2026-12-21T17:00:00+00:00,mauritania,Mauritania: Ligue 1,Police,SNIM,1,0,2,0
+EZVgmOjC,2026-12-21T17:15:00+00:00,england,England: Baller League - UK,N5,Clutch,0,2,5,4
+rwGfS7fB,2026-12-21T18:00:00+00:00,romania,Romania: Superliga,Univ. Craiova,Otelul,1,0,6,0
+nmU1o2LO,2026-12-21T18:05:00+00:00,england,England: Baller League - UK,Wembley Rangers,Toma,1,1,2,3
+0rQaWRsB,2026-12-21T18:30:00+00:00,israel,Israel: Ligat ha'Al,Maccabi Haifa,Maccabi Tel Aviv,0,1,0,1
+Obl3Y6om,2026-12-21T18:45:00+00:00,portugal,Portugal: Liga Portugal,Rio Ave,Benfica,1,2,2,5
+OAOJzl1k,2026-12-21T19:00:00+00:00,england,England: Premier League 2,Tottenham U21,Brighton U21,0,2,3,2
+S2TbqALq,2026-12-21T19:00:00+00:00,europe,Europe: Premier League International Cup,Nottingham U21,Dortmund II,2,0,2,0
+S6HYqhv3,2026-12-21T19:00:00+00:00,england,England: Premier League 2,Leicester U21,Chelsea U21,1,0,2,1
+SnRvOAHq,2026-12-21T19:00:00+00:00,england,England: Premier League 2,Birmingham U21,Reading U21,0,1,1,2
+WzSRYRV1,2026-12-21T19:00:00+00:00,england,England: Premier League 2,Wolves U21,Derby U21,0,0,1,3
+xC9B556t,2026-12-21T19:00:00+00:00,england,England: Baller League - UK,VZN,NDL,1,0,3,3
+zDUnMlnd,2026-12-21T19:00:00+00:00,england,England: Premier League 2,Everton U21,West Brom U21,5,2,5,3
+MiL7yF5S,2026-12-21T19:30:00+00:00,spain,Spain: LaLiga2,Celta Vigo B,Eldense,1,2,1,3
+MZyoRvqm,2026-12-21T19:45:00+00:00,portugal,Portugal: Campeonato de Portugal - Group C,O Elvas CAD,Malveira,0,2,0,3
+QTVrp9V1,2026-12-21T19:45:00+00:00,england,England: Southern League Premier Central,Redditch,Worcester,1,1,1,2
+f7x5Vyq1,2026-12-21T19:50:00+00:00,mauritania,Mauritania: Ligue 1,Tevragh-Zeina,Kaedi,1,1,3,1
+nuQVhdGN,2026-12-21T20:00:00+00:00,england,England: Premier League,Chelsea,Aston Villa,0,2,0,2
+rZkUU8L0,2026-12-21T20:00:00+00:00,spain,Spain: LaLiga,Ath Bilbao,Betis,0,1,2,1
+pxDJ3qyg,2026-12-21T20:05:00+00:00,england,England: Baller League - UK,P17 FC,Gold Devils,3,1,3,5
+0MAoGPVI,2026-12-21T20:45:00+00:00,portugal,Portugal: Liga Portugal,Famalicao,FC Porto,1,3,3,4
+IkBR1N55,2026-12-21T21:00:00+00:00,england,England: Baller League - UK,Prime,RTG FC,2,1,6,2
+469Za1zI,2026-12-21T21:50:00+00:00,england,England: Baller League - UK,SDS,Deportrio,1,2,1,3
